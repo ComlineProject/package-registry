@@ -21,13 +21,13 @@ env:
 jobs:
   # The build and tests on stable, the same on the other platforms, and a canary
   # on ubuntu-26.04 that may fail without failing the run: the org's reusable
-  # workflow. toolchains.yml tests beta and nightly. Cargo.lock is committed, so
-  # the build and the tests must not need to change it.
+  # workflow. toolchains.yml tests beta, nightly and Apple silicon. Cargo.lock
+  # is committed, so the build and the tests must not need to change it.
   rust:
     name: rust
     permissions:
       contents: read
-    uses: ComlineProject/.github/.github/workflows/rust-ci.yml@d32bdfb31c54b085eb9257e0613e566248472f0e # main, no release tag yet
+    uses: ComlineProject/.github/.github/workflows/rust-ci.yml@1b17b628f69d8a613507009f25db731fea19bb4d # main, no release tag yet
     with:
       build-args: --locked
       test-args: --locked
